@@ -1,0 +1,261 @@
+🚀 START HERE - GET YOUR PROJECT RUNNING IN 15 MINUTES!
+
+================================
+STEP 1: GET FREE API KEYS (5 min)
+================================
+
+✅ FINNHUB - Stock Data (FREE)
+   1. Go to: https://finnhub.io/
+   2. Click "Sign Up"
+   3. Verify email
+   4. Copy your API KEY
+   5. Save it! You'll need it
+
+✅ FIREBASE - Database (FREE)
+   1. Go to: https://firebase.google.com/
+   2. Click "Get Started"
+   3. Create New Project → "stock-prediction"
+   4. Wait for setup (2-3 min)
+   5. Click "Realtime Database" → Create Database
+   6. Choose "Start in test mode" → Continue
+   7. Go to "Project Settings" (⚙️ icon)
+   8. Click "Service Accounts" → "Generate New Private Key"
+   9. Save the JSON file → Place in: server/firebase-config.json
+
+================================
+STEP 2: SETUP FILES (2 min)
+================================
+
+Create file: server/.env
+```
+PORT=5000
+STOCK_API_KEY=YOUR-FINNHUB-KEY-HERE
+STOCK_API_URL=https://finnhub.io/api/v1
+FIREBASE_DB_URL=https://your-project.firebaseio.com
+```
+
+Create file: client/.env
+```
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+================================
+STEP 3: INSTALL DEPENDENCIES (5 min)
+================================
+
+# Open PowerShell/Terminal in project folder
+
+# Install Node packages
+npm install
+cd server && npm install && cd ..
+cd client && npm install && cd ..
+
+# Install Python packages
+cd ml_models
+pip install -r requirements.txt
+cd ..
+
+================================
+STEP 4: RUN 3 TERMINALS (3 min)
+================================
+
+OPTION A - Run with one command:
+Windows: QUICKSTART.bat
+Mac/Linux: bash quickstart.sh
+
+OPTION B - Run manually (3 terminal windows):
+
+TERMINAL 1 - Backend:
+  cd server
+  npm run dev
+  ✅ Should see: "Stock Market Prediction Server Running on: http://localhost:5000"
+
+TERMINAL 2 - Frontend:
+  cd client
+  npm start
+  ✅ Browser opens: http://localhost:3000
+
+TERMINAL 3 - ML Engine:
+  cd ml_models
+  python prediction_engine.py
+  ✅ Should see: "🤖 Stock Prediction Engine Started"
+
+================================
+STEP 5: USE THE APP! 🎉
+================================
+
+1. Open: http://localhost:3000
+2. You should see the dashboard
+3. Select a stock (AAPL, GOOGL, MSFT, etc.)
+4. See:
+   - 📊 Current price
+   - 📈 ML prediction (UP/DOWN)
+   - 🎯 Confidence %
+   - 📉 Technical indicators
+   - 📊 Price chart
+
+================================
+HOW IT WORKS
+================================
+
+Frontend (http://localhost:3000)
+    ↓ asks for stock data
+Backend (http://localhost:5000)
+    ↓ fetches from Finnhub API
+Real Stock Data
+    ↓ also stored in Firebase DB
+ML Engine
+    ↓ analyzes with Python models
+Predictions
+    ↓ back to Frontend
+Beautiful Dashboard
+
+================================
+WHAT EACH PART DOES
+================================
+
+Frontend (client/)
+- Beautiful dashboard
+- Charts and predictions
+- React + Tailwind CSS
+
+Backend (server/)
+- API for data
+- Connects to Finnhub
+- Manages Firebase DB
+- Node.js + Express
+
+ML Engine (ml_models/)
+- Python predictions
+- Random Forest + Logistic Regression
+- Technical indicators (RSI, SMA, EMA, MACD)
+- Runs every 24 hours
+
+Database (Firebase)
+- Real-time updates
+- Stores predictions
+- Stores watchlists
+
+================================
+API ENDPOINTS YOU CAN USE
+================================
+
+Get current price:
+GET http://localhost:5000/api/stock/AAPL
+
+Get prediction:
+GET http://localhost:5000/api/prediction/AAPL
+
+Get price history:
+GET http://localhost:5000/api/history/AAPL?days=30
+
+Get multiple stocks:
+GET "http://localhost:5000/api/stocks?symbols=AAPL,GOOGL,MSFT"
+
+================================
+TROUBLESHOOTING
+================================
+
+Problem: Port 5000 already in use
+Solution: taskkill /F /IM node.exe
+
+Problem: API Key error
+Solution: Check server/.env has correct key
+
+Problem: Firebase connection error
+Solution: Check firebase-config.json exists in server/
+
+Problem: Module not found
+Solution: cd folder && npm install
+
+Problem: Python not found
+Solution: Download from python.org
+
+Problem: npm not found
+Solution: Download Node.js from nodejs.org
+
+================================
+FILES YOU CREATED
+================================
+
+project/
+├── server/
+│   ├── index.js (API)
+│   └── .env (your config)
+├── client/
+│   ├── src/
+│   │   └── components/Dashboard.jsx
+│   └── .env (your config)
+├── ml_models/
+│   ├── stock_predictor.py (ML)
+│   └── prediction_engine.py (auto runner)
+├── docs/
+│   ├── SETUP_GUIDE.md (detailed guide)
+│   └── API_REFERENCE.md (all endpoints)
+└── README.md (overview)
+
+================================
+WHAT YOU LEARNED
+================================
+
+✅ Full-stack development
+✅ Real-time databases
+✅ Machine learning
+✅ API integration
+✅ Frontend development
+✅ Backend architecture
+✅ Data science
+✅ Cloud services
+
+================================
+NEXT STEPS
+================================
+
+After it's working:
+
+1. Add more stocks to watch
+2. Improve ML models
+3. Add user accounts
+4. Add email alerts
+5. Deploy to cloud
+
+================================
+DOCUMENTATION
+================================
+
+Main Guide:
+📖 README.md
+
+Detailed Setup (Level 0-100):
+📖 docs/SETUP_GUIDE.md
+
+API Reference:
+📖 docs/API_REFERENCE.md
+
+================================
+SUPPORT
+================================
+
+If something doesn't work:
+1. Check the terminal logs (they explain errors)
+2. Verify API keys are correct
+3. Make sure all 3 terminals are running
+4. Restart everything
+5. Read docs/SETUP_GUIDE.md
+
+================================
+YOU'RE READY!
+================================
+
+You now have a professional stock prediction
+system with:
+- Real-time data
+- ML predictions
+- Beautiful dashboard
+- Complete API
+- Full documentation
+
+Start the 3 terminals and visit:
+http://localhost:3000
+
+Enjoy! 📈✨

@@ -1,0 +1,20 @@
+# This is a dummy Firebase config
+# Replace with your actual config from Firebase Console
+# Steps:
+# 1. Go to Firebase Console
+# 2. Click Project Settings (gear icon)
+# 3. Go to Service Accounts tab
+# 4. Click "Generate New Private Key"
+# 5. Copy the JSON content here
+
+{
+  "type": "service_account",
+  "project_id": "your-project-id",
+  "private_key_id": "your-key-id",
+  "private_key": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-xxx@your-project.iam.gserviceaccount.com",
+  "client_id": "123456789",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs"
+}
